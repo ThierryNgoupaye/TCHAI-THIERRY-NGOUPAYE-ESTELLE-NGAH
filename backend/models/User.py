@@ -1,4 +1,6 @@
-from sqlalchemy import String, CheckConstraint
+from decimal import Decimal
+
+from sqlalchemy import String, CheckConstraint, Numeric, text
 from sqlalchemy.orm import Mapped, mapped_column
 from backend.models.BaseEntity import BaseEntity
 
@@ -31,8 +33,9 @@ class User(BaseEntity):
         unique=True
     )
 
-    balance: Mapped[float] = mapped_column(
-        default=0.0,
+    balance: Mapped[Decimal] = mapped_column(
+        Numeric(15,2),
+        server_default=text("0.00"),
         nullable=False
     )
 

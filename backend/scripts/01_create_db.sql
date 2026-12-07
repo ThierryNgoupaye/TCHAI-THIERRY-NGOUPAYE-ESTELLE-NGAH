@@ -23,7 +23,7 @@ CREATE TABLE users (
 CREATE TABLE transactions (
     id_transaction VARCHAR(50) PRIMARY KEY,
     amount DECIMAL(15,2) NOT NULL,
-    date DATE NOT NULL DEFAULT CURRENT_DATE,
+    date DATETIME NOT NULL DEFAULT CURRENT_DATE,
 
     CONSTRAINT check_amount
         CHECK (amount > 0)

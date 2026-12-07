@@ -1,5 +1,5 @@
-from sqlalchemy import ForeignKey, CheckConstraint
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import ForeignKey, CheckConstraint, Index
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.models.BaseEntity import BaseEntity
 
@@ -13,6 +13,8 @@ class LigneTransaction(BaseEntity):
             "id_sender != id_receiver",
             name="check_different_users"
         ),
+        Index("idx_sender", "id_sender"),
+        Index("idx_receiver", "id_receiver"),
     )
 
     id_transaction: Mapped[str] = mapped_column(
@@ -28,4 +30,10 @@ class LigneTransaction(BaseEntity):
     id_receiver: Mapped[int] = mapped_column(
         ForeignKey("users.id_user"),
         nullable=False
+    )
+    sender: Mapped["User"] = relationship(
+        foreign_keys=[id_sender],
+    )
+    receiver: Mapped["User"] = relationship(
+        foreign_keys=[id_receiver],
     )
