@@ -2,11 +2,13 @@ from decimal import Decimal
 
 from sqlalchemy import String, CheckConstraint, Numeric, text
 from sqlalchemy.orm import Mapped, mapped_column
-from backend.models.BaseEntity import BaseEntity
+from backend.models.BaseModel import BaseModel
 
 
-class User(BaseEntity):
+class User(BaseModel):
     __tablename__ = "users"
+
+    MAX_AUTHORIZED_BALANCE = Decimal("9999999999999.99")
 
     __table_args__ = (
         CheckConstraint("balance >= 0", name="check_balance"),

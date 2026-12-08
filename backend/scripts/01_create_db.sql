@@ -2,7 +2,7 @@
 -- =========================================
 -- CREATION DES TABLES
 -- Projet : API de transfert d'argent
--- SGBD : PostgreSQL
+-- SGBD : SQLite
 -- =========================================
 
 -- 1. TABLE USER
@@ -23,7 +23,7 @@ CREATE TABLE users (
 CREATE TABLE transactions (
     id_transaction VARCHAR(50) PRIMARY KEY,
     amount DECIMAL(15,2) NOT NULL,
-    date DATETIME NOT NULL DEFAULT CURRENT_DATE,
+    date DATETIME NOT NULL,
 
     CONSTRAINT check_amount
         CHECK (amount > 0)
@@ -38,20 +38,17 @@ CREATE TABLE ligne_transaction (
 
     -- Clé étrangère vers l'expéditeur
     CONSTRAINT fk_sender
-        FOREIGN KEY (id_sender)
-        REFERENCES users(id_user),
+        FOREIGN KEY (id_sender) REFERENCES users(id_user),
 
     -- Clé étrangère vers le destinataire
     CONSTRAINT fk_receiver
-        FOREIGN KEY (id_receiver)
-        REFERENCES users(id_user),
+        FOREIGN KEY (id_receiver) REFERENCES users(id_user),
 
     -- Clé étrangère vers la transaction
     CONSTRAINT fk_transaction
-        FOREIGN KEY (id_transaction)
-        REFERENCES transactions(id_transaction),
+        FOREIGN KEY (id_transaction) REFERENCES transactions(id_transaction),
 
-    -- Un utilisateur ne peut pas s'envoyer de l'argent
+    -- Un utilisateur ne peut pas s'envoyer de l'argent.
     CONSTRAINT check_different_users
         CHECK (id_sender <> id_receiver),
 

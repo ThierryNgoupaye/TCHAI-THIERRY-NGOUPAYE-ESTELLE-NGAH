@@ -1,13 +1,13 @@
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, Numeric, String, func, Index
+from sqlalchemy import CheckConstraint, Numeric, String, Index
 from sqlalchemy.orm import Mapped, mapped_column
 
-from backend.models.BaseEntity import BaseEntity
+from backend.models.BaseModel import BaseModel
 
 
-class Transaction(BaseEntity):
+class Transaction(BaseModel):
     __tablename__ = "transactions"
 
     __table_args__ = (
@@ -27,6 +27,5 @@ class Transaction(BaseEntity):
     )
 
     date: Mapped[datetime] = mapped_column(
-        server_default= func.current_timestamp(),
         nullable=False
     )

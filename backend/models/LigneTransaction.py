@@ -1,10 +1,10 @@
 from sqlalchemy import ForeignKey, CheckConstraint, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from backend.models.BaseEntity import BaseEntity
+from backend.models.BaseModel import BaseModel
 
 
-class LigneTransaction(BaseEntity):
+class LigneTransaction(BaseModel):
 
     __tablename__ = "ligne_transaction"
 
@@ -36,4 +36,7 @@ class LigneTransaction(BaseEntity):
     )
     receiver: Mapped["User"] = relationship(
         foreign_keys=[id_receiver],
+    )
+    transaction: Mapped["Transaction"] = relationship(
+        foreign_keys=[id_transaction],
     )

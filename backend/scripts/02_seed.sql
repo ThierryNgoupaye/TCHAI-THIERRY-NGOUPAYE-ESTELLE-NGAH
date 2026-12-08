@@ -10,7 +10,7 @@ INSERT INTO users (
 )
 VALUES
 (
-    'USR001',
+    1,
     'Thierry',
     'Ngoupaye',
     'thierry@gmail.com',
@@ -18,7 +18,7 @@ VALUES
     'HASH_A_REMPLACER_1'
 ),
 (
-    'USR002',
+    2,
     'Estelle',
     'Ngah',
     'estelle@gmail.com',
@@ -26,7 +26,7 @@ VALUES
     'HASH_A_REMPLACER_2'
 ),
 (
-    'USR003',
+    3,
     'Jean',
     'Dupont',
     'jean@gmail.com',
@@ -54,16 +54,16 @@ INSERT INTO ligne_transaction (
 )
 VALUES
 -- Thierry envoie 100 à Estelle
-('USR001', 'USR002', 'TR001'),
+(1, 2, 'TR001'),
 
 -- Estelle envoie 200 à Jean
-('USR002', 'USR003', 'TR002'),
+(2, 3, 'TR002'),
 
 -- Jean envoie 50 à Thierry
-('USR003', 'USR001', 'TR003'),
+(3, 1, 'TR003'),
 
 -- Thierry envoie 150 à Jean
-('USR001', 'USR003', 'TR004');
+(1, 3, 'TR004');
 
 
 -- =========================================
