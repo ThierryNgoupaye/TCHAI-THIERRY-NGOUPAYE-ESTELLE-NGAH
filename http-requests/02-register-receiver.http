@@ -1,0 +1,17 @@
+### Inscription du destinataire (facultative si le compte existe)
+POST {{base_url}}/users/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Dupont",
+    "surname": "Paul",
+    "email": "{{receiver_email}}",
+    "password": "{{receiver_password}}"
+}
+
+> {%
+    client.test("Inscription du destinataire : HTTP 201", function () {
+        client.assert(response.status === 201, "Statut attendu : 201");
+    });
+%}

@@ -1,0 +1,11 @@
+### Consulter tout l'historique personnel (émises OU reçues)
+GET {{base_url}}/transactions/all
+Authorization: Bearer {{access_token}}
+Accept: application/json
+
+> {%
+    client.test("Historique : HTTP 200 et tableau JSON", function () {
+        client.assert(response.status === 200, "Statut attendu : 200");
+        client.assert(Array.isArray(response.body), "Un tableau JSON est attendu");
+    });
+%}

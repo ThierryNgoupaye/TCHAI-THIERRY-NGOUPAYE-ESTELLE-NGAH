@@ -1,0 +1,13 @@
+### Consulter les transactions filtrées (expéditeur ET destinataire)
+# Retirer receiver_id pour les transactions émises.
+# Retirer sender_id et renseigner receiver_id avec son propre ID pour les transactions reçues.
+GET {{base_url}}/transactions?sender_id={{sender_id}}&receiver_id={{receiver_id}}
+Authorization: Bearer {{access_token}}
+Accept: application/json
+
+> {%
+    client.test("Transactions filtrées : HTTP 200 et tableau JSON", function () {
+        client.assert(response.status === 200, "Statut attendu : 200");
+        client.assert(Array.isArray(response.body), "Un tableau JSON est attendu");
+    });
+%}

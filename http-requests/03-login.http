@@ -1,0 +1,22 @@
+### Connexion et sauvegarde automatique du JWT
+< {%
+    client.global.clear("access_token");
+%}
+POST {{base_url}}/users/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "{{sender_email}}",
+    "password": "{{sender_password}}"
+}
+
+> {%
+    client.test("Connexion : HTTP 200 et JWT présent", function () {
+        client.assert(response.status === 200, "Statut attendu : 200");
+        client.assert(typeof response.body.access_token === "string" && response.body.access_token.length > 0, "JWT absent");
+    });
+    if (response.status === 200 && typeof response.body.access_token === "string" && response.body.access_token.length > 0) {
+        client.global.set("access_token", response.body.access_token);
+    }
+%}

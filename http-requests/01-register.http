@@ -1,0 +1,17 @@
+### Inscription de l'expéditeur
+POST {{base_url}}/users/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Victor",
+    "surname": "Hugo",
+    "email": "{{sender_email}}",
+    "password": "{{sender_password}}"
+}
+
+> {%
+    client.test("Inscription : HTTP 201", function () {
+        client.assert(response.status === 201, "Statut attendu : 201");
+    });
+%}

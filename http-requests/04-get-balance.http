@@ -1,0 +1,10 @@
+### Consulter le solde de l'utilisateur connecté
+GET {{base_url}}/users/balance
+Authorization: Bearer {{access_token}}
+Accept: application/json
+
+> {%
+    client.test("Solde : HTTP 200", function () {
+        client.assert(response.status === 200, "Statut attendu : 200");
+    });
+%}
