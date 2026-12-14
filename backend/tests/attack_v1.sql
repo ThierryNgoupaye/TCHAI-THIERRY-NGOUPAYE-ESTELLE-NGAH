@@ -1,4 +1,4 @@
-/*  Attaquer la BD en modifiant le montant d'un transaction */
+/*  Attaquer la BD en modifiant le montant d'unz transaction */
 
 UPDATE transactions
 SET amount = 200.00
