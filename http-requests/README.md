@@ -15,3 +15,11 @@ Pour consulter uniquement les transactions reçues, dans le fichier 07 utiliser 
 Les fichiers contiennent des assertions de statut HTTP (et de présence de token/tableau selon la route). Une exécution de crédit ou de transfert modifie réellement la base de test : ne pas relancer ces requêtes par inadvertance. Les mots de passe inclus sont fictifs, destinés exclusivement aux comptes locaux de test. Pour de véritables secrets, utiliser `http-client.private.env.json` et l'exclure de Git. Ne pas versionner les réponses HTTP contenant des JWT (notamment `../../.idea/httpRequests`).
 
 Les routes ont été vérifiées dans les controllers précédemment fournis ; l'exécution réelle dans PyCharm et contre votre serveur local reste à faire.
+
+# Tchai V1: Attaquer une transaction (script attack_v1)
+
+[2026-12-14 10:58:21:179] Connected
+[2026-12-14 10:58:21:346] main> UPDATE transactions
+                            SET amount = 200.00
+                            WHERE id_transaction= 'ac9f6b61-8cc8-474b-b911-71f025e8b226'
+[2026-12-14 10:58:21:359] 1 row affected in 13 ms

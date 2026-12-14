@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/backend/scripts/01_create_db.sql" value="61164d9e-2a5b-4843-a1c2-52aa2431ab53" />
+    <file url="file://$PROJECT_DIR$/backend/scripts/01_create_db.sql" value="df3ead70-9c53-4664-93d8-758643a1973e" />
+    <file url="file://$PROJECT_DIR$/backend/tests/attack_v1.sql" value="61164d9e-2a5b-4843-a1c2-52aa2431ab53" />
   </component>
 </project>
